@@ -45,7 +45,9 @@ label{display:flex;align-items:center;gap:8px;justify-content:center}
 #home>p{margin:14px 0 6px;font-weight:700;text-align:left;font-size:.85rem;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
 #home>p:first-of-type{margin:0 0 6px;font-weight:400;text-align:center;font-size:1rem;color:var(--ink);text-transform:none;letter-spacing:0}
 #home>p.mut{text-align:center;text-transform:none;letter-spacing:0;font-size:.9rem}
-#pl{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}
+#pl{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important}
+#pl input{min-width:0;width:100%}
+main{min-width:0}
 #start{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);margin-top:16px;box-shadow:0 4px 14px #0005}
 .logo{display:block;margin:4px auto 0;width:84px;height:auto}
 body[data-s=game] h1,body[data-s=game] .logo,body[data-s=turn] .logo{display:none}
