@@ -65,11 +65,11 @@ label{display:flex;align-items:center;gap:8px;justify-content:center}
 </section>
 
 <section id="end" class="hide card">
-<h2>¡Tiempo!</h2>
-<p>Preguntas superadas: <b id="rok"></b><br>Veces pillado: <b id="rbad"></b></p>
+<h2 id="etitle">¡Tiempo!</h2><p id="emsg" class="mut"></p>
+<p>Preguntas superadas: <b id="rok"></b><b id="rbad" class="hide"></b></p>
 <p class="t" id="score"></p>
 <p class="mut" id="rec"></p>
-<div class="row"><button id="again">Otra ronda</button></div>
+<div class="row"><button id="again">Empezar de nuevo</button><button id="home2" class="sec">Inicio</button></div>
 </section>
 </main>
 <script>
@@ -90,7 +90,7 @@ function show(id){["home","game","end"].forEach(s=>$(s).classList.toggle("hide",
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function nextQ(){if(!deck.length)deck=shuffle(({kids:KIDS,adults:ADULTS,family:FAMILY}[mode]).slice());const g=$("gc");g.classList.remove("flip");void g.offsetWidth;g.classList.add("flip");g.dataset.m=mode;$("q").textContent=deck.pop()}
 let ac;function beep(f,d){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.3,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.start();o.stop(ac.currentTime+d)}catch(e){}}
-function buzz(){if(!run)return;const n=Date.now();if(n-last<1500)return;last=n;bad++;$("bad").textContent=bad;beep(880,.5);if(navigator.vibrate)try{navigator.vibrate(200)}catch(e){}}
+function buzz(){if(!run)return;const n=Date.now();if(n-last<1500)return;last=n;bad++;$("bad").textContent=bad;if(navigator.vibrate)try{navigator.vibrate(300)}catch(e){}finish(true)}
 let mode="kids";$("modes").onclick=e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.m;[...$("modes").children].forEach(x=>x.classList.toggle("sec",x!==b))};
 $("durs").onclick=e=>{const b=e.target.closest("button");if(!b)return;dur=+b.dataset.d;[...$("durs").children].forEach(x=>x.classList.toggle("sec",x!==b))};
 $("start").onclick=()=>{ok=bad=0;left=dur;run=true;$("ok").textContent=0;$("bad").textContent=0;$("time").textContent=left;deck=[];nextQ();show("game");beep(660,.15);
@@ -99,9 +99,9 @@ $("start").onclick=()=>{ok=bad=0;left=dur;run=true;$("ok").textContent=0;$("bad"
 $("next").onclick=()=>{ok++;$("ok").textContent=ok;nextQ()};
 $("bell").onclick=buzz;
 $("exit").onclick=()=>{clearInterval(tmr);run=false;if(rec){try{rec.stop()}catch(e){}rec=null}show("home")};
-$("again").onclick=()=>show("home");
-function finish(){clearInterval(tmr);run=false;if(rec){try{rec.stop()}catch(e){}rec=null}beep(440,.6);
- const s=Math.max(0,ok-bad);$("rok").textContent=ok;$("rbad").textContent=bad;$("score").textContent=s+" puntos";
+$("again").onclick=()=>$("start").click();$("home2").onclick=()=>show("home");
+function finish(c){clearInterval(tmr);run=false;if(rec){try{rec.stop()}catch(e){}rec=null}beep(c?200:440,c?.8:.6);$("etitle").textContent=c?"¡Pillado!":"¡Tiempo!";$("emsg").textContent=c?"Has dicho «sí» o «no». Se acaba la jugada y toca empezar de nuevo.":"";
+ const s=ok;$("rok").textContent=ok;$("rbad").textContent=bad;$("score").textContent=s+" puntos";
  if(s>best){best=s;try{localStorage.setItem("nsn-best",s)}catch(e){}$("rec").textContent="¡Nueva mejor marca!"}else $("rec").textContent="";
  $("best").textContent=best;show("end")}
 function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
